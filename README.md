@@ -37,3 +37,19 @@ Open `http://localhost:8000`.
 
 Push the repository to `git@github.com:Yaoyaolingbro/yaoyaolingbro.github.io.git`.
 GitHub Pages will serve the site from the repository root.
+
+### Google Scholar metrics
+
+`.github/workflows/update-scholar.yml` runs `scripts/update-scholar.mjs` every day
+and commits `data/scholar.yml` when citations change. The page reads that file at
+load time, so no rebuild is needed.
+
+### Aliyun mirror (duzongze.com)
+
+The Aliyun server serves a git clone of this repository. Keep it in sync with
+GitHub (including the daily Scholar commits) with a crontab entry on the server
+(adjust the path to the site directory):
+
+```bash
+*/30 * * * * cd /var/www/duzongze.com && git pull --ff-only -q
+```

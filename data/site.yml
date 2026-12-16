@@ -2,7 +2,11 @@
 
 profile:
   name: Zongze Du
-  headline: AI Research Engineer | LLM Agents, Multimodal Learning, Spatial Intelligence
+  role: Ph.D. Student, Zhejiang University
+  research_interests:
+    - Multimodal Large Language Models
+    - Reinforcement Learning
+    - Spatial Intelligence
   photo: assets/img/profile.jpg
   photo_alt: Portrait of Zongze Du
   location: Hangzhou, China
@@ -19,29 +23,74 @@ resume:
 
 about:
   paragraphs:
-    - I am an incoming PhD student at Zhejiang University CAD&CG Lab, advised by Prof. Chunhua Shen and Prof. Hao Chen. My work sits at the intersection of multimodal reasoning, spatial intelligence.
+    - I am a PhD student at Zhejiang University CAD&CG Lab, advised by Prof. Chunhua Shen and Prof. Hao Chen. My research focuses on multimodal large language models, reinforcement learning, and spatial intelligence.
     - Beyond research, I founded AIRA at Zhejiang University and work on high-performance profiling and optimization at ZJUSCT. I am interested in turning frontier AI research into real systems, tools, and industry-facing products.
   links:
     "Prof. Chunhua Shen": https://cshen.github.io/
     "Prof. Hao Chen": https://stan-haochen.github.io/
-  tags:
-    - Multimodal Reasoning
-    - Physical AI
-    - High-Performance Computing
 
+# Dates are quoted on purpose: unquoted 2025.10 is parsed by YAML as the number 2025.1.
 news:
-  - date: 2026.5
+  - date: "2026.09"
+    text: NoTVLA, on semantics-preserving robot adaptation, accepted to NeurIPS 2026.
+  - date: "2026.08"
+    text: ForeDreamer, a self-evolving dual-agent memory for future event prediction, accepted to EMNLP 2026 Findings.
+  - date: "2026.05"
     text: Three papers about multimodal reasoning and reinforcement learning accepted to NeurIPS 2025, ICML 2026 and ECCV 2026.
-  - date: 2025.10
+  - date: "2026.02"
     text: Accepted to CVPR 2026 with a high-fidelity face swapping paper, LivingSwap.
-  - date: 2025.9
+  - date: "2025.09"
     text: Accepted to PhD program at Zhejiang University CAD&CG Lab, advised by Prof. Chunhua Shen and Prof. Hao Chen.
-  - date: 2025.1
+  - date: "2025.01"
     text: Founded AIRA, an AI research community and learning platform at Zhejiang University.
-  - date: 2023.9
+  - date: "2023.09"
     text: Worked on high-performance profiling and optimization at ZJUSCT.
 
 publications:
+  - title: "NoTVLA: Semantics-Preserving Robot Adaptation via Narrative Action Interfaces"
+    authors:
+      - Zheng Huang
+      - Mingyu Liu
+      - Xiaoyi Lin
+      - Muzhi Zhu
+      - Canyu Zhao
+      - Zongze Du
+      - Ye Lin
+      - Xiaoman Li
+      - Yiduo Jia
+      - Hao Zhong
+      - Hao Chen
+      - Chunhua Shen
+    highlight_author: Zongze Du
+    venue: NeurIPS 2026
+    image: assets/img/publications/notvla.png
+    image_alt: NoTVLA paper figure
+    summary: Adapts vision-language models to robots through sparse, semantically grounded action keyframes, preserving task-relevant semantic competence during fine-tuning.
+    links:
+      paper: "https://arxiv.org/abs/2510.03895"
+      code: ""
+      project: ""
+  - title: "ForeDreamer: A Self-Evolving Dual-Agent Memory Architecture for Future Event Prediction"
+    authors:
+      - Linhao Zhong*
+      - Zongze Du*
+      - Linyu Wu
+      - Yu Bo
+      - Hourong Li
+      - Chenchen Jing
+      - Hao Chen
+      - Yuling Xi
+      - Chunhua Shen
+    highlight_author: Zongze Du
+    venue: EMNLP 2026 Findings
+    image: assets/img/publications/foredreamer.png
+    image_alt: ForeDreamer framework overview
+    summary: A dual-agent framework that turns noisy web evidence into structured factual memory and evolves experiential memory across forecasting episodes.
+    note: "* Equal contribution"
+    links:
+      paper: "https://arxiv.org/abs/2608.20920"
+      code: "https://github.com/zhongzero/ForeDreamer"
+      project: "https://zhongzero.github.io/ForeDreamer/"
   - title: "Agentic Evolution with Adaptive OCR Memory"
     authors:
       - Zongze Du*
@@ -189,11 +238,28 @@ education:
       - Chu Kochen Honors College Mixed Class
 
 honors:
-  - ZJU First-Class Scholarship, 2022-2023 and 2023-2024
-  - Zichen Scholarship, 2024-2025
-  - Huawei ICT National Finals 1st Prize, Ascend LLM Track, 2025
-  - ASC Student Supercomputer Challenge 2nd Prize, 2024 and 2025
-  - ISC Student Cluster Competition Honor Certificate, 2025
+  - title: ASC Student Supercomputer Challenge, 2nd Prize
+    year: 2024, 2025
+    image: assets/img/honors/asc.png
+    image_alt: ASC Student Supercomputer Challenge logo
+    url: http://www.asc-events.net/
+  - title: ISC Student Cluster Competition, Honor Certificate
+    year: "2025"
+    image: assets/img/honors/isc.png
+    image_alt: ISC High Performance logo
+    url: https://isc-hpc.com/
+  - title: Huawei ICT Competition National Finals, 1st Prize (Ascend LLM Track)
+    year: "2025"
+    image: assets/img/honors/huawei.png
+    image_alt: Huawei logo
+  - title: Zichen Scholarship, Zhejiang University
+    year: 2024-2025
+    image: assets/img/honors/zju.png
+    image_alt: Zhejiang University emblem
+  - title: First-Class Scholarship, Zhejiang University
+    year: 2022-2023, 2023-2024
+    image: assets/img/honors/zju.png
+    image_alt: Zhejiang University emblem
 
 collaborators:
   - name: Muzhi Zhu

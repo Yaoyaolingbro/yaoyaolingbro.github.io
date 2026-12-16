@@ -14,7 +14,14 @@ const siteSchema = JSON.parse(read("data/site.schema.json"));
 const vscodeSettings = JSON.parse(read(".vscode/settings.json"));
 
 assert.equal(site.profile.name, "Zongze Du");
-assert.ok(site.profile.headline.length > 0);
+assert.deepEqual([...site.profile.research_interests], [
+  "Multimodal Large Language Models",
+  "Reinforcement Learning",
+  "Spatial Intelligence"
+]);
+assert.ok(!read("data/site.yml").includes("Research Engineer"));
+assert.ok(site.news.every((item) => typeof item.date === "string"), "news dates must be quoted strings");
+assert.ok(site.honors.every((honor) => honor.image && fs.existsSync(honor.image)), "every honor needs an existing logo");
 assert.ok(!read("data/site.yml").includes("core CUDA programmer"));
 assert.match(site.about.paragraphs.join(" "), /high-performance profiling and optimization/);
 assert.equal(site.about.links["Prof. Chunhua Shen"], "https://cshen.github.io/");
@@ -42,10 +49,14 @@ assert.equal(
 assert.equal(site.education[0].image, "assets/img/institution/zju-cs.png");
 assert.equal(site.education[1].image, "assets/img/institution/ckc.png");
 assert.match(site.education[1].degree, /Chu Kochen Honors College Mixed Class/);
-assert.equal(site.publications[0].title, "Agentic Evolution with Adaptive OCR Memory");
-assert.equal(site.publications[0].image, "assets/img/publications/agentic-ocr-memory.png");
+assert.equal(site.publications[0].venue, "NeurIPS 2026");
+assert.match(site.publications[0].title, /^NoTVLA/);
+assert.ok(site.publications.some((publication) => publication.title.startsWith("ForeDreamer")));
+assert.equal(
+  site.publications.find((publication) => publication.title.startsWith("Agentic Evolution")).image,
+  "assets/img/publications/agentic-ocr-memory.png"
+);
 assert.ok(!site.publications.some((publication) => publication.title.includes("GAE:")));
-assert.ok(!site.publications.some((publication) => publication.title.includes("NoTVLA")));
 assert.ok(site.publications.every((publication) => publication.image.endsWith(".png")));
 assert.equal(
   site.publications.find((publication) => publication.title.includes("Metric-Bench")).venue,
@@ -89,6 +100,7 @@ assert.ok(js.includes("function renderScholarMetrics"));
 assert.ok(js.includes("function renderExperienceCards"));
 assert.ok(js.includes("function renderCollaborators"));
 assert.ok(js.includes("function enableGlassHeader"));
+assert.ok(js.includes("function fitStickySidebars"));
 assert.ok(!js.includes("function renderProjects"));
 assert.ok(js.includes("education-card"));
 assert.ok(js.includes("education-logo"));
@@ -110,6 +122,7 @@ assert.ok(css.includes(".education-logo"));
 assert.ok(css.includes(".education-list"));
 assert.ok(css.includes(".scholar-metrics"));
 assert.ok(css.includes(".collaborator-list"));
+assert.ok(css.includes(".honor-grid"));
 assert.ok(css.includes(".desktop-news"));
 assert.ok(css.includes(".mobile-news"));
 assert.ok(css.includes("border-radius: 12px"));

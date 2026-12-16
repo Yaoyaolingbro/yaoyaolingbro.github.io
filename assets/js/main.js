@@ -118,17 +118,21 @@
         <em>${escapeHtml(label)}</em>
       </span>
     `).join('');
+    const updated = scholar.updated_at
+      ? `<p class="scholar-updated">Google Scholar · auto-updated ${escapeHtml(scholar.updated_at)}</p>`
+      : '';
     return `
       <a class="scholar-metrics" href="${escapeHtml(scholar.profile_url || '#')}" target="_blank" rel="noopener" aria-label="Google Scholar metrics">
         ${items}
       </a>
+      ${updated}
     `;
   }
 
   function renderProfile(data) {
     const profile = data.profile;
-    const tags = (data.about.tags || [])
-      .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+    const interests = (profile.research_interests || [])
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join('');
 
     return `
@@ -137,11 +141,16 @@
         <div class="profile-main">
           <p class="eyebrow">Personal Homepage</p>
           <h1>${escapeHtml(profile.name)}</h1>
-          <p class="headline">${escapeHtml(profile.headline)}</p>
+          ${profile.role ? `<p class="role">${escapeHtml(profile.role)}</p>` : ''}
+          ${interests ? `
+            <div class="interests">
+              <p class="interests-label">Research Interests</p>
+              <ul class="interest-list">${interests}</ul>
+            </div>
+          ` : ''}
           <p class="location">${escapeHtml(profile.location)}</p>
           <div class="profile-links">${renderProfileLinks(profile)}</div>
           ${renderScholarMetrics(data.scholar)}
-          <div class="tag-list">${tags}</div>
         </div>
       </aside>
     `;
@@ -202,7 +211,7 @@
             <img src="${escapeHtml(paper.image)}" alt="${escapeHtml(paper.image_alt || paper.title)}">
           </a>
           <div class="card-body">
-            <p class="venue">${escapeHtml(paper.venue)}</p>
+            <p class="venue venue-badge${/submission|preprint|under review/i.test(text(paper.venue)) ? ' is-pending' : ''}">${escapeHtml(paper.venue)}</p>
             <h3>${escapeHtml(paper.title)}</h3>
             <p class="authors">${renderAuthors(paper.authors, paper.highlight_author)}</p>
             <p class="summary">${escapeHtml(paper.summary)}</p>
@@ -256,10 +265,25 @@
   }
 
   function renderHonors(honors) {
-    const items = (honors || [])
-      .map((honor) => `<li>${escapeHtml(honor)}</li>`)
-      .join('');
-    return renderSection('honors', 'Honors', `<ul class="honor-list">${items}</ul>`);
+    const items = (honors || []).map((honor) => {
+      const entry = typeof honor === 'string' ? { title: honor } : honor;
+      const logo = entry.image
+        ? `<img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.image_alt || entry.title)}" loading="lazy">`
+        : '<span class="honor-logo-fallback" aria-hidden="true">★</span>';
+      const title = entry.url
+        ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener">${escapeHtml(entry.title)}</a>`
+        : escapeHtml(entry.title);
+      return `
+        <li class="honor-card">
+          <div class="honor-logo">${logo}</div>
+          <div class="honor-body">
+            <h3>${title}</h3>
+            ${entry.year ? `<p class="honor-year">${escapeHtml(entry.year)}</p>` : ''}
+          </div>
+        </li>
+      `;
+    }).join('');
+    return renderSection('honors', 'Honors & Awards', `<ul class="honor-grid">${items}</ul>`);
   }
 
   function renderCollaborators(collaborators) {
@@ -322,6 +346,32 @@
     target.scrollIntoView({ behavior, block: 'start' });
   }
 
+  // Sidebars taller than the viewport get a negative sticky offset, so they scroll
+  // with the page until their bottom edge is visible instead of being cut off.
+  function fitStickySidebars() {
+    const header = document.querySelector('.site-header');
+    const panels = document.querySelectorAll('.profile-card, .desktop-news');
+    if (panels.length === 0) return;
+    const update = () => {
+      const headerHeight = header ? header.offsetHeight : 0;
+      const preferredTop = headerHeight + 28;
+      panels.forEach((panel) => {
+        if (getComputedStyle(panel).position !== 'sticky') {
+          panel.style.top = '';
+          return;
+        }
+        const fitTop = window.innerHeight - panel.offsetHeight - 24;
+        panel.style.top = `${Math.min(preferredTop, fitTop)}px`;
+      });
+    };
+    update();
+    window.addEventListener('resize', update, { passive: true });
+    document.querySelectorAll('.profile-card img').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', update, { once: true });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+  }
+
   function enableGlassHeader() {
     const header = document.querySelector('.site-header');
     if (!header) return;
@@ -339,6 +389,7 @@
       app.innerHTML = renderSite(data);
       enableSmoothAnchors();
       enableGlassHeader();
+      fitStickySidebars();
       requestAnimationFrame(() => scrollToCurrentHash());
     } catch (error) {
       console.error(error);
