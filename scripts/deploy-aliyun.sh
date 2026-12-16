@@ -31,8 +31,10 @@ stamp="$(date +%Y%m%d-%H%M%S)"
 echo "Backing up current homepage to $RELEASES/$stamp"
 ssh "$HOST" "mkdir -p '$RELEASES/$stamp' && cp -a '$WEB_ROOT/index.html' '$WEB_ROOT/assets' '$WEB_ROOT/data' '$RELEASES/$stamp/'"
 
-rsync -az --chmod=D755,F644 index.html "$HOST:$WEB_ROOT/index.html"
-rsync -az --chmod=D755,F644 --delete assets/ "$HOST:$WEB_ROOT/assets/"
-rsync -az --chmod=D755,F644 --delete data/ "$HOST:$WEB_ROOT/data/"
+rsync -az index.html "$HOST:$WEB_ROOT/index.html"
+rsync -az --delete assets/ "$HOST:$WEB_ROOT/assets/"
+rsync -az --delete data/ "$HOST:$WEB_ROOT/data/"
+# nginx runs in a container as another user, so everything must be world-readable.
+ssh "$HOST" "cd '$WEB_ROOT' && chmod 644 index.html && find assets data -type d -exec chmod 755 {} + && find assets data -type f -exec chmod 644 {} +"
 
 echo "Deployed $(git rev-parse --short HEAD) to $HOST:$WEB_ROOT"
