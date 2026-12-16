@@ -46,12 +46,16 @@ load time, so no rebuild is needed.
 
 ### Aliyun mirror (duzongze.com)
 
-The Aliyun server keeps a clone of this repository in `/opt/personal-page` and
-copies only the public site files (`index.html`, `assets/`, `data/`) into the
-nginx web root. The ICP filing footer lives in `index.html`, so it is kept on
-every sync. A crontab entry on the server keeps it in step with GitHub,
-including the daily Scholar commits (replace `SITE_ROOT` with the nginx `root`):
+nginx (Docker container `website-gateway`) serves `/home/admin/website/home`
+on the `aliyun` SSH host. That folder also holds `powerline/`, so only the
+homepage files (`index.html`, `assets/`, `data/`) are ever synced. The ICP
+filing footer lives in `index.html`.
 
-```bash
-*/30 * * * * cd /opt/personal-page && git pull --ff-only -q && cp -a index.html assets data SITE_ROOT/
-```
+The server cannot `git clone` from GitHub reliably, so:
+
+- **Content changes**: commit, push, then run `scripts/deploy-aliyun.sh` from
+  this machine. It backs up the live homepage to
+  `/home/admin/website/home-releases/<timestamp>` and rsyncs the files.
+- **Citations**: a cron job on the server runs
+  `/home/admin/website/home-sync/aliyun-sync-scholar.sh` every 6 hours. It copies
+  `data/scholar.yml` from GitHub Pages (updated daily by the workflow above).
