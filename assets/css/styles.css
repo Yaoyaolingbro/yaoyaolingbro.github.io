@@ -805,6 +805,21 @@ a.card-image-link[href]:hover img {
   color: var(--muted);
 }
 
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  padding: 22px 16px 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.site-footer a {
+  color: var(--muted-2);
+}
+
 .error-state {
   padding: 40px;
   background: var(--surface);

@@ -46,10 +46,12 @@ load time, so no rebuild is needed.
 
 ### Aliyun mirror (duzongze.com)
 
-The Aliyun server serves a git clone of this repository. Keep it in sync with
-GitHub (including the daily Scholar commits) with a crontab entry on the server
-(adjust the path to the site directory):
+The Aliyun server keeps a clone of this repository in `/opt/personal-page` and
+copies only the public site files (`index.html`, `assets/`, `data/`) into the
+nginx web root. The ICP filing footer lives in `index.html`, so it is kept on
+every sync. A crontab entry on the server keeps it in step with GitHub,
+including the daily Scholar commits (replace `SITE_ROOT` with the nginx `root`):
 
 ```bash
-*/30 * * * * cd /var/www/duzongze.com && git pull --ff-only -q
+*/30 * * * * cd /opt/personal-page && git pull --ff-only -q && cp -a index.html assets data SITE_ROOT/
 ```
