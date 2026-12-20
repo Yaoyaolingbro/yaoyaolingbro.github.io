@@ -142,4 +142,15 @@ assert.ok(scholarScript.includes("parseMetrics"));
 const scholarWorkflow = read(".github/workflows/update-scholar.yml");
 assert.ok(scholarWorkflow.includes("node scripts/update-scholar.mjs"));
 
+// Aliyun ICP filing requirements: browser tab title must match the filed site name,
+// and the footer must display the ICP number linked to the MIIT website.
+const indexHtml = read("index.html");
+assert.ok(indexHtml.includes("<title>小杜的个人网页</title>"), "title must match the ICP website name");
+assert.ok(indexHtml.includes("浙ICP备2026080753号-2"), "ICP filing number must be displayed in the footer");
+assert.match(
+  indexHtml,
+  /<a href="https:\/\/beian\.miit\.gov\.cn\/"[^>]*>浙ICP备2026080753号-2<\/a>/,
+  "ICP number must link to https://beian.miit.gov.cn/"
+);
+
 console.log("site smoke checks passed");
